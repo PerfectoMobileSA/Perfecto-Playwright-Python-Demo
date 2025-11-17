@@ -31,7 +31,6 @@ def rpage(request):
         browser = p.chromium.connect(wss_ep)
         page = browser.new_page()
         page.set_default_timeout(10000)  # time in milliseconds, e.g., 10 seconds
-
         yield page  # yields the actual Page object, not async generator
         browser.close()
 
