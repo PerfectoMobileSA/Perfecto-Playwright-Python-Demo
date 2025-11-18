@@ -5,11 +5,6 @@ import os
 import urllib.parse
 import json
 from playwright.sync_api import sync_playwright
-def pytest_addoption(parser):
-    parser.addoption("--perfecto_token", action="store", default="default", help="my custom value")
-
-
-
 
 capabilities = {
     "browserName": "Chrome",
