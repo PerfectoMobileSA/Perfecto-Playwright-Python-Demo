@@ -23,7 +23,7 @@ capabilities = {
 }
 
 # Generate websocket endpoint URL (replace {cloud} with your actual cloud name)
-wss_ep = f"wss://demo.perfectomobile.com/websocket?{urllib.parse.quote(json.dumps(capabilities))}"
+wss_ep = f"wss://"+os.environ['cloud']+f".perfectomobile.com/websocket?{urllib.parse.quote(json.dumps(capabilities))}"
 
 @pytest.fixture
 def rpage(request):
