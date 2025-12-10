@@ -6,28 +6,46 @@ import urllib.parse
 import json
 from playwright.sync_api import sync_playwright
 
-capabilities = {
-    "browserName": "Chrome",
-    "browserVersion": "latest",
-    "platformName": "Windows",
-    "platformVersion": "10",
-    "securityToken": os.environ['sec_token'],
-    "report.jobName": "job",
-    "report.jobNumber": "1",
-    "report.jobBranch": "1.1"
-}
 
-# Generate websocket endpoint URL (replace {cloud} with your actual cloud name)
-wss_ep = f"wss://"+os.environ['cloud']+f".perfectomobile.com/websocket?{urllib.parse.quote(json.dumps(capabilities))}"
+# Load capabilities from environment variables or fallback to defaults
+def get_capabilities():
+    return {
+        "browserName": os.environ.get("BROWSER_NAME", "Chrome"),
+        "browserVersion": os.environ.get("BROWSER_VERSION", "latest"),
+        "platformName": os.environ.get("PLATFORM_NAME", "Windows"),
+        "platformVersion": os.environ.get("PLATFORM_VERSION", "11"),
+        "securityToken": os.environ.get("sec_token", ""),
+        "report.jobName": os.environ.get("JOB_NAME", "job"),
+        "report.jobNumber": os.environ.get("JOB_NUMBER", "1"),
+        "report.jobBranch": os.environ.get("JOB_BRANCH", "1.1")
+    }
+
+def get_wss_ep():
+    cloud = os.environ.get('cloud')
+    if not cloud:
+        raise EnvironmentError("Missing 'cloud' environment variable.")
+    capabilities = get_capabilities()
+    if not capabilities["securityToken"]:
+        raise EnvironmentError("Missing 'sec_token' environment variable.")
+    return f"wss://{cloud}.perfectomobile.com/websocket?{urllib.parse.quote(json.dumps(capabilities))}"
 
 @pytest.fixture
 def rpage(request):
-    with sync_playwright() as p:
-        browser = p.chromium.connect(wss_ep)
-        page = browser.new_page()
-        page.set_default_timeout(10000)  # time in milliseconds, e.g., 10 seconds
-        yield page  # yields the actual Page object, not async generator
-        browser.close()
+    """
+    Pytest fixture to provide a Playwright page connected to Perfecto cloud.
+    Handles browser setup and teardown, with error handling for environment variables.
+    """
+    wss_ep = get_wss_ep()
+    browser = None
+    try:
+        with sync_playwright() as p:
+            browser = p.chromium.connect(wss_ep)
+            page = browser.new_page()
+            page.set_default_timeout(10000)
+            yield page
+    finally:
+        if browser:
+            browser.close()
 
 
 

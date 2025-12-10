@@ -78,9 +78,8 @@ The tests will connect to Perfecto's CDP endpoint, launch browsers/devices with 
 ```
 .
 ├── tests/                     # Test scripts using Playwright
-│   └── test_sample.py
+│   └── test_example.py
 ├── conftest.py                # Pytest fixtures for browser/page setup
-├── config.py                  # Configuration for Perfecto endpoint and tokens
 ├── requirements.txt           # Python dependencies
 ├── README.md                  # This file
 └── ...
@@ -90,15 +89,15 @@ The tests will connect to Perfecto's CDP endpoint, launch browsers/devices with 
 
 ## Configuration
 
-Modify `config.py` or set environment variables such as:
+Set the following environment variables before running tests:
 
-- `PERFECTO_CLOUD_NAME`: Your Perfecto cloud name
-- `PERFECTO_SECURITY_TOKEN`: Your Perfecto security token
+- `cloud`: Your Perfecto cloud name
+- `sec_token`: Your Perfecto security token
 
 Example WebSocket endpoint constructed as:
 
 ```
-wss://{PERFECTO_CLOUD_NAME}.perfectomobile.com/websocket
+wss://{cloud}.perfectomobile.com/websocket
 ```
 
 ***
@@ -111,7 +110,7 @@ Pull requests welcome! Feel free to open issues for bugs or feature requests.
 
 ## License
 
-Specify your license here (e.g., MIT License)
+MIT License
 
 ***
 
