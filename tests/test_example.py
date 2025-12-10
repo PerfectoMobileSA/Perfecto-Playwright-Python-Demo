@@ -16,7 +16,7 @@ def test_bmo_navigation(rpage):
 
     rpage.get_by_role("menuitem", name="Credit Cards").click()
     rpage.get_by_role("menuitem", name="Credit Cards overview page").click()
-    expect(rpage.get_by_role("heading", name="Get a credit card that")).to_be_visible()
+    expect(rpage.get_by_role("heading", name="Get a credit card: ")).to_be_visible()
 
     rpage.get_by_role("menuitem", name="Mortgages").click()
     rpage.get_by_role("menuitem", name="Mortgages Overview").click()

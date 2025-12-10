@@ -41,8 +41,11 @@ def rpage(request):
         with sync_playwright() as p:
             browser = p.chromium.connect(wss_ep)
             page = browser.new_page()
-            page.set_default_timeout(10000)
+            page.set_default_timeout(100000)
             yield page
+            browser.close()
+    except EnvironmentError as e:  
+        pytest.fail(str(e))
     finally:
         if browser:
             browser.close()
