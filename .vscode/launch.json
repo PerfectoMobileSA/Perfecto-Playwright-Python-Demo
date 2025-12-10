@@ -5,13 +5,13 @@
             "name": "Python: Pytest test_example.py",
             "type": "debugpy",
             "request": "launch",
-            "program": "${workspaceFolder}/tests/test_example.py",
+            "program": "pytest",
             "console": "integratedTerminal",
             "env": {
                 "cloud": "<your_cloud>",
                 "sec_token": "<your_token>"            
             },
-            "args": ["-m", "pytest", "${workspaceFolder}/tests/test_example.py"]
+            "args": ["${workspaceFolder}/tests/test_example.py"]
         }
     ]
 }
