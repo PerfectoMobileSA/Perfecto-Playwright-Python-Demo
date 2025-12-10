@@ -46,9 +46,9 @@ def rpage(request):
             browser.close()
     except EnvironmentError as e:  
         pytest.fail(str(e))
-    finally:
-        if browser:
-            browser.close()
+    # finally:
+    #     if browser:
+    #         browser.close()
 
 
 
