@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Pytest test_example.py",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/tests/test_example.py",
+            "console": "integratedTerminal",
+            "env": {
+                "cloud": "demo",
+                "sec_token": "eyJhbGciOiJIUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI4YmI4YmZmZS1kMzBjLTQ2MjctYmMxMS0zNTYyMmY1ZDkyMGYifQ.eyJpYXQiOjE3NjQ2MzcxNzQsImp0aSI6IjFiMjRmNGE0LWZkNjMtNDE3MC1iNDhlLTE3ODVjYmJmMjk3MiIsImlzcyI6Imh0dHBzOi8vYXV0aC5wZXJmZWN0b21vYmlsZS5jb20vYXV0aC9yZWFsbXMvZGVtby1wZXJmZWN0b21vYmlsZS1jb20iLCJhdWQiOiJodHRwczovL2F1dGgucGVyZmVjdG9tb2JpbGUuY29tL2F1dGgvcmVhbG1zL2RlbW8tcGVyZmVjdG9tb2JpbGUtY29tIiwic3ViIjoiMTM0OTlhM2YtZjAxOC00NWFiLWI1ODgtNmE2Y2FmNDkxZGVkIiwidHlwIjoiT2ZmbGluZSIsImF6cCI6Im9mZmxpbmUtdG9rZW4tZ2VuZXJhdG9yIiwibm9uY2UiOiJiNjYyZjMyMi1kZDkyLTRmNzktOTcyYi00ZTk3MGQ5MTE3NGQiLCJzZXNzaW9uX3N0YXRlIjoiN2FjMDg3NWYtNzJkMS00MDNjLTkzMmQtMjA3MTU0NjJlNGQ3Iiwic2NvcGUiOiJvcGVuaWQgb2ZmbGluZV9hY2Nlc3MiLCJzaWQiOiI3YWMwODc1Zi03MmQxLTQwM2MtOTMyZC0yMDcxNTQ2MmU0ZDcifQ.saFAj0lpokl98yNqSgca1HA-7Lnf9fQi2W2k_mzjpA8"
+            },
+            "args": ["-m", "pytest", "${workspaceFolder}/tests/test_example.py"]
+        }
+    ]
+}
