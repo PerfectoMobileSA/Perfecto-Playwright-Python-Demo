@@ -1,4 +1,4 @@
-# Perfecto-Playwright-Python-Demo
+s# Perfecto-Playwright-Python-Demo
 
 A demonstration project showcasing how to use **Playwright** with **Python** to run automated UI tests on the **Perfecto** cloud testing platform.
 
@@ -57,8 +57,15 @@ This project provides a simple, practical example of integrating Playwright's Py
     playwright install
     ```
 
-4. Configure environment variables or modify `config.py` for your Perfecto endpoint and security token.
+4. Configure environment variables or modify `conftest.py` for your Perfecto endpoint and security token.
 
+E.g. 
+MAC: </br>
+`export cloud=<perfecto cloud name>` </br>
+`export token=<perfecto token>`</br>
+WINDOWS: </br>
+`set cloud=<perfecto cloud name>`</br>
+`export token=<perfecto token>`</br>
 ***
 
 ## Usage
@@ -91,8 +98,7 @@ The tests will connect to Perfecto's CDP endpoint, launch browsers/devices with 
 
 Set the following environment variables before running tests:
 
-- `cloud`: Your Perfecto cloud name
-- `sec_token`: Your Perfecto security token
+- `cloud`: Your Perfecto`: Your Perfecto security token
 
 Example WebSocket endpoint constructed as:
 
@@ -123,14 +129,3 @@ MIT License
 ***
 
 This demo project aims to accelerate your Playwright automation journey on Perfecto’s powerful cloud testing platform. Enjoy scaling your UI testing efficiently!
-
-Sources
-[1] jehna/readme-best-practices https://github.com/jehna/readme-best-practices
-[2] othneildrew/Best-README-Template: An awesome ... https://github.com/othneildrew/Best-README-Template
-[3] Basic writing and formatting syntax https://docs.github.com/github/writing-on-github/getting-started-with-writing-and-formatting-on-github/basic-writing-and-formatting-syntax
-[4] GitHub README Templates - Creating a good ... https://www.reddit.com/r/programming/comments/l0mgcy/github_readme_templates_creating_a_good_readme_is/
-[5] README Best Practices https://tilburgsciencehub.com/topics/collaborate-share/share-your-work/content-creation/readme-best-practices/
-[6] Make a README https://www.makeareadme.com
-[7] How to Write a Good README File for Your GitHub Project https://www.freecodecamp.org/news/how-to-write-a-good-readme-file/
-[8] Best practices for repositories https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories
-[9] About the repository README file https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes

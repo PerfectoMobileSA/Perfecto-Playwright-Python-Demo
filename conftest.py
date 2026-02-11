@@ -14,9 +14,9 @@ def get_capabilities():
         "browserVersion": os.environ.get("BROWSER_VERSION", "latest"),
         "platformName": os.environ.get("PLATFORM_NAME", "Windows"),
         "platformVersion": os.environ.get("PLATFORM_VERSION", "11"),
-        "securityToken": os.environ.get("sec_token", ""),
+        "securityToken": os.environ.get("token", ""),
         "report.jobName": os.environ.get("JOB_NAME", "job"),
-        "report.jobNumber": os.environ.get("JOB_NUMBER", "1"),
+        "report.jobNumber": int(os.environ.get("JOB_NUMBER", "1")),
         "report.jobBranch": os.environ.get("JOB_BRANCH", "1.1")
     }
 
@@ -27,7 +27,8 @@ def get_wss_ep():
     capabilities = get_capabilities()
     if not capabilities["securityToken"]:
         raise EnvironmentError("Missing 'sec_token' environment variable.")
-    return f"wss://{cloud}.perfectomobile.com/websocket?{urllib.parse.quote(json.dumps(capabilities))}"
+    wss_url = f"wss://{cloud}.perfectomobile.com/websocket?{urllib.parse.quote(json.dumps(capabilities, separators=(',', ':')))}"
+    return wss_url
 
 @pytest.fixture
 def rpage(request):
