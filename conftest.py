@@ -14,14 +14,14 @@ def get_capabilities():
         "browserVersion": os.environ.get("BROWSER_VERSION", "latest"),
         "platformName": os.environ.get("PLATFORM_NAME", "Windows"),
         "platformVersion": os.environ.get("PLATFORM_VERSION", "11"),
-        "securityToken": os.environ.get("token", ""),
+        "securityToken": os.environ.get("sec_token", ""),
         "report.jobName": os.environ.get("JOB_NAME", "job"),
         "report.jobNumber": int(os.environ.get("JOB_NUMBER", "1")),
         "report.jobBranch": os.environ.get("JOB_BRANCH", "1.1")
     }
 
 def get_wss_ep():
-    cloud = os.environ.get('cloud')
+    cloud = "demo" #os.environ.get('cloud')
     if not cloud:
         raise EnvironmentError("Missing 'cloud' environment variable.")
     capabilities = get_capabilities()
