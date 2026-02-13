@@ -10,8 +10,8 @@
             "justMyCode": true,
             "pythonPath": "${workspaceFolder}/venv/bin/python",
             "env": {
-                "cloud": "demo",
-                "sec_token": "eyJhbGciOiJIUzI1NiIsInR5cCIgOiAiSldUIiwia2lkIiA6ICI4YmI4YmZmZS1kMzBjLTQ2MjctYmMxMS0zNTYyMmY1ZDkyMGYifQ.eyJpYXQiOjE3NzA4MzYyMzAsImp0aSI6Ijg0NDFhOGYzLWVlMDEtNGU5ZS1iZWZmLWRlZDIyYzFkZTIwOCIsImlzcyI6Imh0dHBzOi8vYXV0aC5wZXJmZWN0b21vYmlsZS5jb20vYXV0aC9yZWFsbXMvZGVtby1wZXJmZWN0b21vYmlsZS1jb20iLCJhdWQiOiJodHRwczovL2F1dGgucGVyZmVjdG9tb2JpbGUuY29tL2F1dGgvcmVhbG1zL2RlbW8tcGVyZmVjdG9tb2JpbGUtY29tIiwic3ViIjoiMTM0OTlhM2YtZjAxOC00NWFiLWI1ODgtNmE2Y2FmNDkxZGVkIiwidHlwIjoiT2ZmbGluZSIsImF6cCI6Im9mZmxpbmUtdG9rZW4tZ2VuZXJhdG9yIiwibm9uY2UiOiI0Yjk0Y2U5OS1hNjQxLTRiMWQtOGIzNy1lZDgzMDI0MDkxMWUiLCJzZXNzaW9uX3N0YXRlIjoiYTUwODA1NDEtMjEwNi00MmZhLTg0ZTAtNjdjMjBkY2UzMTE5Iiwic2NvcGUiOiJvcGVuaWQgb2ZmbGluZV9hY2Nlc3MiLCJzaWQiOiJhNTA4MDU0MS0yMTA2LTQyZmEtODRlMC02N2MyMGRjZTMxMTkifQ.QEWFsHF_zyfmNK3B4j6cpJOy-el7OzuhDfXOQSwGhX8"            
+                "cloud": "your_claud",
+                "sec_token": "your_tokens"            
             }
         },
         {
