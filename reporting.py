@@ -1,6 +1,7 @@
 import json
 from typing import Optional, List, Union
-from playwright.async_api import Page
+from playwright.sync_api import Page
+from contextlib import contextmanager
 
 
 class CustomReporterConfig:
@@ -21,13 +22,35 @@ class CustomReporterConfig:
     def on_test_end(self, page, test_context, result):
         """Called when a test ends."""
         test_title = getattr(test_context, 'title', 'Unknown test')
-        
         status = getattr(test_context, 'success', False)
-        if not status and hasattr(result, 'error'):
-            result['message'] = result.error
             
         page.evaluate("perfecto:report:testEnd", json.dumps(result))
         print(f"Test ended: {test_title} - Status: {status}")
+        
     def on_error(self, page, error):
         """Called when an error occurs."""
         print(f"Error occurred: {error}")
+
+
+@contextmanager
+def step(page, step_name: str):
+    """
+    Context manager for test steps. Automatically calls on_step_begin.
+    
+    Usage:
+        with step(page, "Navigate to homepage"):
+            page.goto("https://example.com")
+    """
+    reporter = getattr(page, 'reporter', None)
+    test_context = getattr(page, 'test_context', None)
+    
+    if reporter and test_context:
+        step = type("Step", (), {"category": "test.step", "title": step_name})()
+        reporter.on_step_begin(page, test_context, None, step)
+    
+    try:
+        yield
+    except Exception as e:
+        if reporter:
+            reporter.on_error(page, e)
+        raise
