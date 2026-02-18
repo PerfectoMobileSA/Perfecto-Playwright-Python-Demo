@@ -2,16 +2,45 @@
     "version": "0.2.0",
     "configurations": [
         {
+            "name": "Python: Current File",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${file}",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "pythonPath": "${workspaceFolder}/venv/bin/python",
+            "env": {
+                "cloud": "Your_Cloud",
+                "sec_token": "Your_Token"            
+            }
+        },
+        {
+            "name": "Python: Pytest All Tests",
+            "type": "debugpy",
+            "request": "launch",
+            "module": "pytest",
+            "args": ["${workspaceFolder}/tests", "-v"],
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "pythonPath": "${workspaceFolder}/venv/bin/python",
+            "env": {
+                "cloud": "Your_Cloud",
+                "sec_token": "Your_Token"            
+            }
+        },
+        {
             "name": "Python: Pytest test_example.py",
             "type": "debugpy",
             "request": "launch",
-            "program": "pytest",
+            "module": "pytest",
+            "args": ["${workspaceFolder}/tests/test_example.py", "-v"],
             "console": "integratedTerminal",
+            "justMyCode": true,
+            "pythonPath": "${workspaceFolder}/venv/bin/python",
             "env": {
-                "cloud": "<your_cloud>",
-                "sec_token": "<your_token>"            
-            },
-            "args": ["${workspaceFolder}/tests/test_example.py"]
+                "cloud": "Your_Cloud",
+                "sec_token": "Your_Token"            
+            }
         }
     ]
 }

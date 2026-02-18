@@ -62,10 +62,10 @@ This project provides a simple, practical example of integrating Playwright's Py
 E.g. 
 MAC: </br>
 `export cloud=<perfecto cloud name>` </br>
-`export token=<perfecto token>`</br>
+`export sec_token=<perfecto token>`</br>
 WINDOWS: </br>
 `set cloud=<perfecto cloud name>`</br>
-`export token=<perfecto token>`</br>
+`export sec_token=<perfecto token>`</br>
 ***
 
 ## Usage
