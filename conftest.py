@@ -22,13 +22,21 @@ def rpage(request):
         "browserVersion": os.environ.get("BROWSER_VERSION", "latest"),
         "platformName": os.environ.get("PLATFORM_NAME", "Windows"),
         "platformVersion": os.environ.get("PLATFORM_VERSION", "11"),
+        # 'platformName': 'Mac',  
+        # 'platformVersion': 'macOS Ventura',
+        # 'browserName': 'Safari',
+        # 'browserVersion': '18',
+        # 'location': 'NA-CA-YYZ',
+        # 'resolution': '1280x1024',
+        # 'headless': True,
+        
         "securityToken": os.environ.get("sec_token", ""),
         "report.jobName": os.environ.get("JOB_NAME", "job"),
         "report.jobNumber": int(os.environ.get("JOB_NUMBER", "1")),
         "report.jobBranch": os.environ.get("JOB_BRANCH", "1.1")
     }
     
-    cloud = os.environ.get('cloud')
+    cloud = os.environ.get('cloud', '')
     if not cloud or not capabilities["securityToken"]:
         pytest.fail("Missing 'cloud' or 'sec_token' environment variables")
     
