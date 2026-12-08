@@ -14,10 +14,8 @@ class TestContext:
     failure_reason: str = ""
 
 
-@pytest.fixture
-def rpage(request):
-    """Playwright page connected to Perfecto cloud with automatic test reporting."""
-    capabilities = {
+def _desktop_caps():
+    return {
         "browserName": os.environ.get("BROWSER_NAME", "Chrome"),
         "browserVersion": os.environ.get("BROWSER_VERSION", "latest"),
         "platformName": os.environ.get("PLATFORM_NAME", "Windows"),
@@ -25,9 +23,36 @@ def rpage(request):
         "securityToken": os.environ.get("sec_token", ""),
         "report.jobName": os.environ.get("JOB_NAME", "job"),
         "report.jobNumber": int(os.environ.get("JOB_NUMBER", "1")),
-        "report.jobBranch": os.environ.get("JOB_BRANCH", "1.1")
+        "report.jobBranch": os.environ.get("JOB_BRANCH", "1.1"),
     }
-    
+
+
+def _ios_caps():
+    return {
+        "platformName": "iOS",
+        "deviceName": os.environ.get("DEVICE_NAME", ""),
+        "securityToken": os.environ.get("sec_token", ""),
+        "report.jobName": os.environ.get("JOB_NAME", "playwright-python-ios"),
+        "report.jobNumber": int(os.environ.get("JOB_NUMBER", "1")),
+        "report.jobBranch": os.environ.get("JOB_BRANCH", "1.1"),
+    }
+
+
+@pytest.fixture
+def rpage(request):
+    """Playwright page connected to Perfecto cloud with automatic test reporting."""
+    yield from _perfecto_page(request, _desktop_caps(), "chromium")
+
+
+@pytest.fixture
+def ios_page(request):
+    """Playwright WebKit page on a Perfecto iOS device with automatic reporting."""
+    if not os.environ.get("DEVICE_NAME"):
+        pytest.fail("Missing 'DEVICE_NAME' environment variable")
+    yield from _perfecto_page(request, _ios_caps(), "webkit", has_touch=True)
+
+
+def _perfecto_page(request, capabilities, engine, **context_opts):
     cloud = os.environ.get('cloud')
     if not cloud or not capabilities["securityToken"]:
         pytest.fail("Missing 'cloud' or 'sec_token' environment variables")
@@ -42,8 +67,11 @@ def rpage(request):
             browser = None
             page = None
             try:
-                browser = p.chromium.connect(wss)
-                page = browser.new_page()
+                browser = getattr(p, engine).connect(wss, timeout=90_000)
+                if context_opts:
+                    page = browser.new_context(**context_opts).new_page()
+                else:
+                    page = browser.new_page()
                 page.set_default_timeout(100000)
                 page.reporter = reporter
                 page.test_context = test_context
@@ -78,8 +106,8 @@ def pytest_runtest_makereport(item):
     outcome = yield
     rep = outcome.get_result()
     
-    if rep.when == "call" and hasattr(item, 'funcargs') and 'rpage' in item.funcargs:
-        page = item.funcargs['rpage']
+    if rep.when == "call" and hasattr(item, 'funcargs') and ('rpage' in item.funcargs or 'ios_page' in item.funcargs):
+        page = item.funcargs.get('rpage') or item.funcargs['ios_page']
         if hasattr(page, 'test_context'):
             page.test_context.success = rep.outcome == "passed"
             if rep.outcome == "failed" and rep.longrepr:

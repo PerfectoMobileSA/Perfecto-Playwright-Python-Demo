@@ -129,3 +129,11 @@ MIT License
 ***
 
 This demo project aims to accelerate your Playwright automation journey on Perfecto’s powerful cloud testing platform. Enjoy scaling your UI testing efficiently!
+
+## iOS (WebKit on Perfecto device)
+
+```bash
+export DEVICE_NAME=<perfecto iOS device id>
+pytest tests/test_ios.py
+```
+Uses the `ios_page` fixture in `conftest.py`.
